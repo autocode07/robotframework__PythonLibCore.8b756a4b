@@ -169,18 +169,6 @@ class Module:
 
 
 class DynamicCore(HybridCore):
-    def run_keyword(self, name, args, kwargs=None):
-        return self.keywords[name](*args, **(kwargs or {}))
-
-    def get_keyword_arguments(self, name):
-        spec = self.keywords_spec.get(name)
-        if not spec:
-            msg = f"Could not find keyword: {name}"
-            raise NoKeywordFound(msg)
-        return spec.argument_specification
-
-    def get_keyword_tags(self, name):
-        return self.keywords[name].robot_tags
 
     def get_keyword_documentation(self, name):
         if name == "__intro__":
@@ -190,6 +178,18 @@ class DynamicCore(HybridCore):
             msg = f"Could not find keyword: {name}"
             raise NoKeywordFound(msg)
         return spec.documentation
+    def run_keyword(self, name, args, kwargs=None):
+        return self.keywords[name](*args, **(kwargs or {}))
+
+    def __get_keyword_line(self, method):
+        try:
+            lines, line_number = inspect.getsourcelines(method)
+        except (OSError, TypeError):
+            return None
+        for increment, line in enumerate(lines):
+            if line.strip().startswith("def "):
+                return line_number + increment
+        return line_number
 
     def get_keyword_types(self, name):
         spec = self.keywords_spec.get(name)
@@ -207,6 +207,22 @@ class DynamicCore(HybridCore):
             raise ValueError('Keyword "%s" not found.' % keyword_name)
         return method
 
+    def __get_keyword_path(self, method):
+        try:
+            return os.path.normpath(inspect.getfile(inspect.unwrap(method)))
+        except TypeError:
+            return None
+
+    def get_keyword_arguments(self, name):
+        spec = self.keywords_spec.get(name)
+        if not spec:
+            msg = f"Could not find keyword: {name}"
+            raise NoKeywordFound(msg)
+        return spec.argument_specification
+
+    def get_keyword_tags(self, name):
+        return self.keywords[name].robot_tags
+
     def get_keyword_source(self, keyword_name):
         method = self.__get_keyword(keyword_name)
         path = self.__get_keyword_path(method)
@@ -218,22 +234,6 @@ class DynamicCore(HybridCore):
         if line_number:
             return ":%s" % line_number
         return None
-
-    def __get_keyword_line(self, method):
-        try:
-            lines, line_number = inspect.getsourcelines(method)
-        except (OSError, TypeError):
-            return None
-        for increment, line in enumerate(lines):
-            if line.strip().startswith("def "):
-                return line_number + increment
-        return line_number
-
-    def __get_keyword_path(self, method):
-        try:
-            return os.path.normpath(inspect.getfile(inspect.unwrap(method)))
-        except TypeError:
-            return None
 
 
 class KeywordBuilder:
