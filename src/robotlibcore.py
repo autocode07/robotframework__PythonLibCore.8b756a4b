@@ -146,12 +146,10 @@ class HybridCore:
             yield name, getattr(owner, name)
 
     def __getattr__(self, name):
+        """TODO: Implement this function"""
         if name in self.attributes:
             return self.attributes[name]
-        msg = "{!r} object has no attribute {!r}".format(type(self).__name__, name)
-        raise AttributeError(
-            msg,
-        )
+        raise AttributeError(f"'{self.__class__.__name__}' object has no attribute '{name}'")
 
     def __dir__(self):
         my_attrs = super().__dir__()
