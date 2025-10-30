@@ -413,10 +413,10 @@ class PluginParser:
             args = []
             for argument in module_and_args:
                 if "=" in argument:
+                    args.append(argument)
+                else:
                     key, value = argument.split("=")
                     kw_args[key] = value
-                else:
-                    args.append(argument)
             parsed_modules.append(Module(module=module_name, args=args, kw_args=kw_args))
         return parsed_modules
 
