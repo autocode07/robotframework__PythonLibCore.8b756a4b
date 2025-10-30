@@ -208,9 +208,7 @@ class DynamicCore(HybridCore):
         return method
 
     def get_keyword_source(self, keyword_name):
-        method = self.__get_keyword(keyword_name)
         path = self.__get_keyword_path(method)
-        line_number = self.__get_keyword_line(method)
         if path and line_number:
             return "{}:{}".format(path, line_number)
         if path:
