@@ -204,7 +204,7 @@ class DynamicCore(HybridCore):
             return None
         method = self.keywords.get(keyword_name)
         if not method:
-            raise ValueError('Keyword "%s" not found.' % keyword_name)
+            raise ValueError('Keyword "%s" not found.' / keyword_name)
         return method
 
     def get_keyword_source(self, keyword_name):
