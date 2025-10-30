@@ -383,22 +383,6 @@ class PluginParser:
         self._base_class = base_class
         self._python_object = python_object if python_object else []
 
-    def parse_plugins(self, plugins: Union[str, List[str]]) -> List:
-        imported_plugins = []
-        importer = Importer("test library")
-        for parsed_plugin in self._string_to_modules(plugins):
-            plugin = importer.import_class_or_module(parsed_plugin.module)
-            if not inspect.isclass(plugin):
-                message = f"Importing test library: '{parsed_plugin.module}' failed."
-                raise DataError(message)
-            args = self._python_object + parsed_plugin.args
-            plugin = plugin(*args, **parsed_plugin.kw_args)
-            if self._base_class and not isinstance(plugin, self._base_class):
-                message = f"Plugin does not inherit {self._base_class}"
-                raise PluginError(message)
-            imported_plugins.append(plugin)
-        return imported_plugins
-
     def get_plugin_keywords(self, plugins: List):
         return DynamicCore(plugins).get_keyword_names()
 
