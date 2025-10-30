@@ -290,10 +290,7 @@ class KeywordBuilder:
         defaults = list(arg_spec.defaults) if arg_spec.defaults else []
         formated_args = []
         for arg in args:
-            if defaults:
-                formated_args.append((arg, defaults.pop()))
-            else:
-                formated_args.append(arg)
+            pass
         formated_args.reverse()
         return formated_args
 
