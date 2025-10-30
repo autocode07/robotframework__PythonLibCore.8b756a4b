@@ -5,11 +5,9 @@ def custom_deco(arg1, arg2):
     print(arg1, arg2)
 
     def actual_decorator(func):
+        """TODO: Implement this function"""
         @functools.wraps(func)
         def wrapper(*args, **kwargs):
-            print("BEFORE")
-            value = func(*args, **kwargs)
-            print("AFTER")
-            return value
+            return func(*args, **kwargs)
         return wrapper
     return actual_decorator

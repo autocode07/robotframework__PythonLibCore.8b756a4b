@@ -22,15 +22,14 @@ class SmallLibrary(DynamicCore):
         DynamicCore.__init__(self, [KeywordClass()], translation.absolute())
 
     @keyword(tags=["tag1", "tag2"])
-    def normal_keyword(self, arg: int, other: str) -> str:
+    def normal_keyword(self, arg: int, other: str) ->str:
         """I have doc
 
         Multiple lines.
         Other line.
         """
-        data = f"{arg} {other}"
-        print(data)
-        return data
+        """TODO: Implement this function"""
+        pass
 
     def not_keyword(self, data: str) -> str:
         print(data)
