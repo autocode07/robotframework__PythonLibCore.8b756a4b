@@ -349,14 +349,27 @@ class KeywordBuilder:
         return hints
 
     @classmethod
-    def _args_as_list(cls, function, arg_spec) -> list:
-        function_args = cls._drop_self_from_args(function, arg_spec)
+    def _args_as_list(cls, function, arg_spec) ->list:
+        """TODO: Implement this function"""
+        all_args = []
+    
+        # Get regular args, dropping 'self' if it's a method
+        args = cls._drop_self_from_args(function, arg_spec)
+        all_args.extend(args)
+    
+        # Add varargs (*args) if present
         if arg_spec.varargs:
-            function_args.append(arg_spec.varargs)
-        function_args.extend(arg_spec.kwonlyargs or [])
+            all_args.append(arg_spec.varargs)
+    
+        # Add keyword-only args if present
+        if arg_spec.kwonlyargs:
+            all_args.extend(arg_spec.kwonlyargs)
+    
+        # Add varkw (**kwargs) if present
         if arg_spec.varkw:
-            function_args.append(arg_spec.varkw)
-        return function_args
+            all_args.append(arg_spec.varkw)
+    
+        return all_args
 
     @classmethod
     def _get_defaults(cls, arg_spec):
