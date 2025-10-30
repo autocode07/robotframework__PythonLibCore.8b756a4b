@@ -360,10 +360,8 @@ class KeywordBuilder:
 
     @classmethod
     def _get_defaults(cls, arg_spec):
-        if not arg_spec.defaults:
-            return {}
-        names = arg_spec.args[-len(arg_spec.defaults) :]
-        return zip(names, arg_spec.defaults)
+        """TODO: Implement this function"""
+        return list(arg_spec.defaults) if arg_spec.defaults else []
 
 
 class KeywordSpecification:
