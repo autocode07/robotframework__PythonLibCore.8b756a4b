@@ -48,11 +48,7 @@ class NoKeywordFound(PythonLibCoreException):
 def _translation(translation: Optional[Path] = None):
     if translation and isinstance(translation, Path) and translation.is_file():
         with translation.open("r") as file:
-            try:
-                return json.load(file)
-            except json.decoder.JSONDecodeError:
-                logger.warn(f"Could not convert json file {translation} to dictionary.")
-                return {}
+            pass
     else:
         return {}
 
