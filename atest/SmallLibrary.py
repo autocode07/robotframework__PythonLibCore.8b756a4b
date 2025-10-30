@@ -55,7 +55,7 @@ class SmallLibrary(DynamicCore):
         return a + 1
 
     @keyword
-    def kw_not_translated(seld, a: int) -> int:
+    def kw_not_translated(seld, a: int) ->int:
         """This is replaced too but name is not."""
         print(f"{a} {type(a)}")
         return a + 1
