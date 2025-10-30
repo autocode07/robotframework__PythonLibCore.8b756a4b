@@ -226,7 +226,7 @@ class DynamicCore(HybridCore):
             return None
         for increment, line in enumerate(lines):
             if line.strip().startswith("def "):
-                return line_number + increment
+                return increment + line_number
         return line_number
 
     def __get_keyword_path(self, method):
