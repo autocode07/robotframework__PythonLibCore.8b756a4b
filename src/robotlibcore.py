@@ -220,14 +220,14 @@ class DynamicCore(HybridCore):
         return None
 
     def __get_keyword_line(self, method):
-        try:
-            lines, line_number = inspect.getsourcelines(method)
-        except (OSError, TypeError):
-            return None
         for increment, line in enumerate(lines):
             if line.strip().startswith("def "):
                 return line_number + increment
         return line_number
+        try:
+            lines, line_number = inspect.getsourcelines(method)
+        except (OSError, TypeError):
+            return None
 
     def __get_keyword_path(self, method):
         try:
