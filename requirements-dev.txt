@@ -8,7 +8,7 @@ robotframework-tidy
 invoke >= 2.2.0
 twine
 wheel
-rellu >= 0.7
+rellu >= 2.0.2
 twine
 wheel
 typing-extensions >= 4.5.0
